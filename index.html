@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>重陽照護社｜長照醫療專業服務</title>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    :root {
+      --bg-primary: #000000;
+      --bg-secondary: #0a0a0a;
+      --bg-card: rgba(255,255,255,0.05);
+      --bg-card-hover: rgba(255,255,255,0.08);
+      --border: rgba(255,255,255,0.1);
+      --border-hover: rgba(255,255,255,0.2);
+      --text-primary: rgba(255,255,255,1);
+      --text-secondary: rgba(255,255,255,0.7);
+      --text-tertiary: rgba(255,255,255,0.45);
+      --accent: #2997FF;
+      --accent-warm: #FF9F0A;
+      --accent-green: #30D158;
+      --accent-teal: #5AC8FA;
+      --gradient-hero: linear-gradient(160deg, #0d1f2d 0%, #0a0a0a 60%);
+      --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: 52px;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px;
+    }
+    .nav-logo {
+      font-size: 17px; font-weight: 600;
+      color: var(--text-primary); letter-spacing: -0.3px;
+    }
+    .nav-logo span { color: var(--accent-teal); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--text-secondary); text-decoration: none;
+      font-size: 13px; font-weight: 400;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-cta {
+      background: var(--accent);
+      color: #fff; border: none; border-radius: 980px;
+      padding: 7px 16px; font-size: 13px; font-weight: 500;
+      cursor: pointer; text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+    .nav-mobile-btn { display: none; background: none; border: none; cursor: pointer; color: var(--text-primary); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--gradient-hero);
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 100px 24px 60px;
+    }
+    .hero-bg-img {
+      position: absolute; inset: 0;
+      background-image: url('https://api.kuse.ai/api/folder/v1/file/33d7908b4460038f44b4e4880a2261d54b1034bcf7b148c051a4d5f1e1dc1fbf_7175641.jpeg');
+      background-size: cover; background-position: center;
+      opacity: 0.18;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 760px; margin: 0 auto; text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(41,151,255,0.15); border: 1px solid rgba(41,151,255,0.3);
+      border-radius: 980px; padding: 5px 14px; margin-bottom: 28px;
+      font-size: 12px; color: var(--accent-teal); font-weight: 500;
+    }
+    .hero-title {
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 700; line-height: 1.08;
+      letter-spacing: -2px; margin-bottom: 20px;
+    }
+    .hero-title .highlight { color: var(--accent-teal); }
+    .hero-subtitle {
+      font-size: clamp(16px, 2vw, 21px);
+      color: var(--text-secondary); line-height: 1.6;
+      margin-bottom: 40px; max-width: 560px; margin-left: auto; margin-right: auto;
+    }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      border: none; border-radius: 980px;
+      padding: 14px 28px; font-size: 16px; font-weight: 500;
+      cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .btn-primary:hover { transform: scale(1.03); opacity: 0.9; }
+    .btn-secondary {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+      color: var(--text-primary); border-radius: 980px;
+      padding: 14px 28px; font-size: 16px; font-weight: 500;
+      cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.12); border-color: var(--border-hover); }
+    .hero-stats {
+      margin-top: 64px;
+      display: flex; justify-content: center; gap: 48px; flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-size: 36px; font-weight: 700; letter-spacing: -1px;
+      color: var(--text-primary);
+    }
+    .stat-label { font-size: 13px; color: var(--text-tertiary); margin-top: 4px; }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 96px 24px; }
+    .section-header { text-align: center; margin-bottom: 64px; }
+    .section-eyebrow {
+      font-size: 13px; font-weight: 600; letter-spacing: 0.08em;
+      color: var(--accent-teal); text-transform: uppercase; margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 48px); font-weight: 700;
+      letter-spacing: -1.2px; line-height: 1.1; margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 17px; color: var(--text-secondary);
+      max-width: 520px; margin: 0 auto; line-height: 1.6;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--bg-secondary); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px; max-width: 1100px; margin: 0 auto;
+    }
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 36px 28px;
+      transition: background 0.25s, border-color 0.25s, transform 0.25s;
+      cursor: default;
+    }
+    .service-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+    }
+    .service-icon {
+      width: 48px; height: 48px;
+      background: rgba(41,151,255,0.12);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px; color: var(--accent-teal);
+    }
+    .service-icon i { width: 22px; height: 22px; }
+    .service-title { font-size: 19px; font-weight: 600; margin-bottom: 10px; letter-spacing: -0.4px; }
+    .service-desc { font-size: 15px; color: var(--text-secondary); line-height: 1.65; }
+
+    /* ── RECRUIT ── */
+    #recruit { background: var(--bg-primary); }
+    .recruit-wrapper {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+    }
+    .recruit-img {
+      border-radius: 24px; overflow: hidden;
+      aspect-ratio: 4/3; position: relative;
+    }
+    .recruit-img img { width: 100%; height: 100%; object-fit: cover; }
+    .recruit-img::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(41,151,255,0.15) 0%, transparent 60%);
+      border-radius: 24px;
+    }
+    .recruit-content { }
+    .recruit-eyebrow {
+      font-size: 13px; font-weight: 600; letter-spacing: 0.08em;
+      color: var(--accent-warm); text-transform: uppercase; margin-bottom: 16px;
+    }
+    .recruit-title {
+      font-size: clamp(26px, 3.5vw, 42px); font-weight: 700;
+      letter-spacing: -1px; line-height: 1.15; margin-bottom: 20px;
+    }
+    .recruit-desc { font-size: 16px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 32px; }
+    .roles-list { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px; }
+    .roles-list li {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 16px; color: var(--text-primary);
+    }
+    .role-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .role-icon.c1 { background: rgba(41,151,255,0.15); color: var(--accent); }
+    .role-icon.c2 { background: rgba(255,159,10,0.15); color: var(--accent-warm); }
+    .role-icon.c3 { background: rgba(48,209,88,0.15); color: var(--accent-green); }
+    .role-icon i { width: 18px; height: 18px; }
+    .role-text strong { display: block; font-weight: 600; font-size: 16px; }
+    .role-text span { font-size: 13px; color: var(--text-tertiary); }
+
+    /* ── TRAINING ── */
+    #training { background: var(--bg-secondary); }
+    .training-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .training-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 20px; overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .training-card:hover { transform: translateY(-4px); border-color: var(--border-hover); }
+    .training-card-top {
+      padding: 28px 28px 0;
+    }
+    .training-badge {
+      display: inline-block; border-radius: 980px;
+      padding: 4px 12px; font-size: 12px; font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .badge-new { background: rgba(48,209,88,0.15); color: var(--accent-green); }
+    .badge-hot { background: rgba(255,159,10,0.15); color: var(--accent-warm); }
+    .badge-core { background: rgba(41,151,255,0.15); color: var(--accent); }
+    .training-card-title { font-size: 20px; font-weight: 600; letter-spacing: -0.4px; margin-bottom: 10px; }
+    .training-card-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+    .training-card-footer {
+      padding: 20px 28px 28px;
+      border-top: 1px solid var(--border); margin-top: 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .training-meta { font-size: 13px; color: var(--text-tertiary); display: flex; align-items: center; gap: 6px; }
+    .training-meta i { width: 14px; height: 14px; }
+    .training-cta {
+      font-size: 14px; color: var(--accent); font-weight: 500;
+      text-decoration: none; display: flex; align-items: center; gap: 4px;
+      transition: gap 0.2s;
+    }
+    .training-cta:hover { gap: 8px; }
+    .training-cta i { width: 14px; height: 14px; }
+
+    /* ── WHY US ── */
+    #why { background: var(--bg-primary); }
+    .why-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .why-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 32px 24px; text-align: center;
+      transition: background 0.25s, transform 0.25s;
+    }
+    .why-card:hover { background: var(--bg-card-hover); transform: translateY(-3px); }
+    .why-num {
+      font-size: 48px; font-weight: 800; letter-spacing: -2px;
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; margin-bottom: 8px;
+    }
+    .why-label { font-size: 17px; font-weight: 600; margin-bottom: 10px; }
+    .why-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+    /* ── PROCESS ── */
+    #process { background: var(--bg-secondary); }
+    .process-steps {
+      max-width: 800px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 0;
+    }
+    .process-step {
+      display: flex; gap: 28px; align-items: flex-start;
+      position: relative; padding-bottom: 40px;
+    }
+    .process-step:last-child { padding-bottom: 0; }
+    .step-line-wrap {
+      display: flex; flex-direction: column; align-items: center; flex-shrink: 0;
+    }
+    .step-dot {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(41,151,255,0.15); border: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 700; color: var(--accent); flex-shrink: 0;
+    }
+    .step-connector {
+      width: 2px; flex: 1; min-height: 36px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      opacity: 0.3; margin-top: 4px;
+    }
+    .process-step:last-child .step-connector { display: none; }
+    .step-content { padding-top: 10px; }
+    .step-title { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+    .step-desc { font-size: 15px; color: var(--text-secondary); line-height: 1.65; }
+
+    /* ── CTA ── */
+    #cta {
+      background: linear-gradient(160deg, #0d2340 0%, #000 100%);
+      text-align: center; padding: 96px 24px;
+      position: relative; overflow: hidden;
+    }
+    #cta::before {
+      content: ''; position: absolute;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(41,151,255,0.12) 0%, transparent 70%);
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .cta-content { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; }
+    .cta-title {
+      font-size: clamp(28px, 4vw, 48px); font-weight: 700;
+      letter-spacing: -1.2px; margin-bottom: 16px;
+    }
+    .cta-desc { font-size: 17px; color: var(--text-secondary); margin-bottom: 40px; line-height: 1.6; }
+    .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 40px 24px 28px;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-brand { font-size: 16px; font-weight: 600; }
+    .footer-brand span { color: var(--accent-teal); }
+    .footer-copy { font-size: 13px; color: var(--text-tertiary); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 13px; color: var(--text-tertiary); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text-secondary); }
+
+    /* ── SCROLL ANIMATION ── */
+    .fade-up {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.6s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-mobile-btn { display: flex; }
+      .recruit-wrapper { grid-template-columns: 1fr; }
+      .recruit-img { aspect-ratio: 16/9; }
+      .hero-stats { gap: 28px; }
+      .stat-num { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>重陽</span>照護社</div>
+  <ul class="nav-links">
+    <li><a href="#services">服務項目</a></li>
+    <li><a href="#recruit">加入我們</a></li>
+    <li><a href="#training">培訓課程</a></li>
+    <li><a href="#why">關於我們</a></li>
+  </ul>
+  <a class="nav-cta" href="https://line.me/ti/p/TktW6CdNuh" target="_blank" rel="noopener">立即聯繫</a>
+  <button class="nav-mobile-btn" aria-label="選單">
+    <i data-lucide="menu"></i>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-img"></div>
+  <div class="hero-content">
+    <div class="hero-badge fade-up">
+      <i data-lucide="heart-pulse" style="width:14px;height:14px;"></i>
+      長照 3.0 認證合作機構
+    </div>
+    <h1 class="hero-title fade-up">
+      專業照護，<br>讓<span class="highlight">每一位長輩</span><br>都被溫柔對待
+    </h1>
+    <p class="hero-subtitle fade-up">
+      重陽照護社專注長照醫療服務，提供陪診、居家照護、看護媒合，<br>並開設長照 3.0 專業培訓課程，守護您與家人的健康。
+    </p>
+    <div class="hero-btns fade-up">
+      <a class="btn-primary" href="https://line.me/ti/p/TktW6CdNuh" target="_blank" rel="noopener">
+        <i data-lucide="message-circle" style="width:18px;height:18px;"></i>
+        LINE 立即諮詢
+      </a>
+      <a class="btn-secondary" href="#services">
+        了解服務內容
+        <i data-lucide="arrow-down" style="width:16px;height:16px;"></i>
+      </a>
+    </div>
+    <div class="hero-stats fade-up">
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">服務個案</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3.0</div>
+        <div class="stat-label">長照認證課程</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">24hr</div>
+        <div class="stat-label">緊急支援</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">專業認證人員</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header fade-up">
+    <div class="section-eyebrow">Services</div>
+    <h2 class="section-title">完整的長照醫療服務</h2>
+    <p class="section-desc">從陪診到居家照護，我們提供全方位的長照支援，讓您的家人獲得最專業的照顧。</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-icon"><i data-lucide="stethoscope"></i></div>
+      <div class="service-title">陪診服務</div>
+      <p class="service-desc">專業陪診員全程陪伴就醫，協助溝通病情、記錄醫囑，讓長輩安心就診，家屬放心委託。</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i data-lucide="home"></i></div>
+      <div class="service-title">居家照護</div>
+      <p class="service-desc">提供居家生活協助、身體照護、復健運動指導，讓長輩在熟悉環境中維持最佳生活品質。</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i data-lucide="shield-check"></i></div>
+      <div class="service-title">看護媒合</div>
+      <p class="service-desc">嚴格篩選、全程背景審查，為您媒合最適合的專業看護，提供安心有保障的照護方案。</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i data-lucide="clipboard-list"></i></div>
+      <div class="service-title">照護評估</div>
+      <p class="service-desc">由專業照護評估師到府評估，量身制定個人化照護計畫，確保每位長輩獲得最適切的服務。</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i data-lucide="phone-call"></i></div>
+      <div class="service-title">24小時諮詢</div>
+      <p class="service-desc">緊急狀況隨時聯繫，我們的照護顧問全天候待命，讓您在任何時刻都能獲得即時支援。</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i data-lucide="book-open"></i></div>
+      <div class="service-title">長照 3.0 培訓</div>
+      <p class="service-desc">提供符合政府長照 3.0 政策的專業培訓課程，取得認證資格，開啟照護職涯新頁。</p>
+    </div>
+  </div>
+</section>
+
+<!-- RECRUIT -->
+<section id="recruit">
+  <div class="recruit-wrapper">
+    <div class="recruit-img fade-up">
+      <img src="https://api.kuse.ai/api/folder/v1/file/cc23a8a17e79dc952edb794c10252cc0318812bbe98a0c731d0f0630fb8c146a_7175654.jpeg"
+           alt="重陽照護社專業照護團隊" loading="lazy" />
+    </div>
+    <div class="recruit-content fade-up">
+      <div class="recruit-eyebrow">Join Us · 加入我們</div>
+      <h2 class="recruit-title">成為照護領域<br>的專業人才</h2>
+      <p class="recruit-desc">
+        重陽照護社持續招募熱忱有愛心的照護夥伴，無論您是剛入門或有經驗的從業者，我們提供完整培訓、穩定收入與職涯成長空間。
+      </p>
+      <ul class="roles-list">
+        <li>
+          <div class="role-icon c1"><i data-lucide="user-check"></i></div>
+          <div class="role-text">
+            <strong>陪診員</strong>
+            <span>協助長輩就醫、記錄醫囑、溝通病情</span>
+          </div>
+        </li>
+        <li>
+          <div class="role-icon c2"><i data-lucide="heart-handshake"></i></div>
+          <div class="role-text">
+            <strong>照護員</strong>
+            <span>提供居家生活照顧、身體照護服務</span>
+          </div>
+        </li>
+        <li>
+          <div class="role-icon c3"><i data-lucide="activity"></i></div>
+          <div class="role-text">
+            <strong>看護</strong>
+            <span>全日或夜間專業看護、醫療輔助照護</span>
+          </div>
+        </li>
+      </ul>
+      <a class="btn-primary" href="https://line.me/ti/p/TktW6CdNuh" target="_blank" rel="noopener">
+        <i data-lucide="send" style="width:16px;height:16px;"></i>
+        LINE 投遞履歷
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINING -->
+<section id="training">
+  <div class="section-header fade-up">
+    <div class="section-eyebrow">Training · 長照培訓</div>
+    <h2 class="section-title">長照 3.0 專業培訓課程</h2>
+    <p class="section-desc">符合衛福部長照 3.0 政策，系統化培訓課程，協助您取得專業認證，開啟照護職涯。</p>
+  </div>
+  <div class="training-grid">
+    <div class="training-card fade-up">
+      <div class="training-card-top">
+        <span class="training-badge badge-core">核心課程</span>
+        <div class="training-card-title">長照基礎照護訓練</div>
+        <p class="training-card-desc">涵蓋身體照護技能、移位翻身、個人衛生協助等基礎照護技術，適合照護新手入門。</p>
+      </div>
+      <div class="training-card-footer">
+        <div class="training-meta"><i data-lucide="clock"></i> 40 小時</div>
+        <a class="training-cta" href="https://line.me/ti/p/TktW6CdNuh" target="_blank" rel="noopener">
+          報名諮詢 <i data-lucide="arrow-right"></i>
+        </a>
+      </div>
+    </div>
+    <div class="training-card fade-up">
+      <div class="training-card-top">
+        <span class="training-badge badge-hot">熱門課程</span>
+        <div class="training-card-title">陪診員專業認證班</div>
+        <p class="training-card-desc">學習醫療場域溝通技巧、藥物知識、病歷記錄，成為家屬信賴的專業陪診人員。</p>
+      </div>
+      <div class="training-card-footer">
+        <div class="training-meta"><i data-lucide="clock"></i> 24 小時</div>
+        <a class="training-cta" href="https://line.me/ti/p/TktW6CdNuh" target="_blank" rel="noopener">
+          報名諮詢 <i data-lucide="arrow-right"></i>
+        </a>
+      </div>
+    </div>
+    <div class="training-card fade-up">
+      <div class="training-card-top">
+        <span class="training-badge badge-new">最新課程</span>
+        <div class="training-card-title">失智症照護進階班</div>
+        <p class="training-card-desc">深入了解失智症特性，學習溝通技巧與行為應對策略，提升照護品質與安全。</p>
+      </div>
+      <div class="training-card-footer">
+        <div class="training-meta"><i data-lucide="clock"></i> 16 小時</div>
+        <a class="training-cta" href="https://line.me/ti/p/TktW6CdNuh" target="_blank" rel="noopener">
+          報名諮詢 <i data-lucide="arrow-right"></i>
+        </a>
+      </div>
+    </div>
+    <div class="training-card fade-up">
+      <div class="training-card-top">
+        <span class="training-badge badge-core">核心課程</span>
+        <div class="training-card-title">居家安全與急救處置</div>
+        <p class="training-card-desc">學習居家環境安全評估、緊急事故處理、CPR 及 AED 操作，保障長輩居家安全。</p>
+      </div>
+      <div class="training-card-footer">
+        <div class="training-meta"><i data-lucide="clock"></i> 8 小時</div>
+        <a class="training-cta" href="https://line.me/ti/p/TktW6CdNuh" target="_blank" rel="noopener">
+          報名諮詢 <i data-lucide="arrow-right"></i>
+        </a>
+      </div>
+    </div>
+    <div class="training-card fade-up">
+      <div class="training-card-top">
+        <span class="training-badge badge-hot">熱門課程</span>
+        <div class="training-card-title">長照 3.0 制度與福利申請</div>
+        <p class="training-card-desc">全面了解長照 3.0 政策內容、補助項目與申請流程，協助家屬善用政府資源。</p>
+      </div>
+      <div class="training-card-footer">
+        <div class="training-meta"><i data-lucide="clock"></i> 6 小時</div>
+        <a class="training-cta" href="https://line.me/ti/p/TktW6CdNuh" target="_blank" rel="noopener">
+          報名諮詢 <i data-lucide="arrow-right"></i>
+        </a>
+      </div>
+    </div>
+    <div class="training-card fade-up">
+      <div class="training-card-top">
+        <span class="training-badge badge-new">最新課程</span>
+        <div class="training-card-title">照護員職涯發展工作坊</div>
+        <p class="training-card-desc">探索照護職涯路徑、薪資談判技巧、個人品牌建立，助您在照護領域持續成長。</p>
+      </div>
+      <div class="training-card-footer">
+        <div class="training-meta"><i data-lucide="clock"></i> 4 小時</div>
+        <a class="training-cta" href="https://line.me/ti/p/TktW6CdNuh" target="_blank" rel="noopener">
+          報名諮詢 <i data-lucide="arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-header fade-up">
+    <div class="section-eyebrow">Why Us · 為何選擇我們</div>
+    <h2 class="section-title">值得信賴的照護夥伴</h2>
+    <p class="section-desc">我們以專業、溫暖、責任為核心，為每一位長輩和家屬提供最安心的照護體驗。</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card fade-up">
+      <div class="why-num">500+</div>
+      <div class="why-label">服務個案</div>
+      <p class="why-desc">累積豐富照護經驗，服務橫跨北中南各地區，口碑相傳。</p>
+    </div>
+    <div class="why-card fade-up">
+      <div class="why-num">100%</div>
+      <div class="why-label">認證照護人員</div>
+      <p class="why-desc">所有照護人員均持有政府認可證照，定期接受專業培訓更新。</p>
+    </div>
+    <div class="why-card fade-up">
+      <div class="why-num">3.0</div>
+      <div class="why-label">長照合作機構</div>
+      <p class="why-desc">符合衛福部長照 3.0 政策規範，協助申請政府補助資源。</p>
+    </div>
+    <div class="why-card fade-up">
+      <div class="why-num">24h</div>
+      <div class="why-label">全天候支援</div>
+      <p class="why-desc">緊急照護需求隨時聯繫，讓您在任何時刻都不孤單面對。</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-header fade-up">
+    <div class="section-eyebrow">How It Works · 服務流程</div>
+    <h2 class="section-title">簡單四步驟，開始照護之旅</h2>
+    <p class="section-desc">我們讓照護安排變得簡單輕鬆，從諮詢到服務全程有專人協助。</p>
+  </div>
+  <div class="process-steps">
+    <div class="process-step fade-up">
+      <div class="step-line-wrap">
+        <div class="step-dot">1</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">LINE 聯繫諮詢</div>
+        <p class="step-desc">透過 LINE 與我們的照護顧問聯繫，說明您的照護需求與狀況，我們將在最短時間內回覆。</p>
+      </div>
+    </div>
+    <div class="process-step fade-up">
+      <div class="step-line-wrap">
+        <div class="step-dot">2</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">到府評估規劃</div>
+        <p class="step-desc">專業評估師安排到府評估，了解長輩的身心狀況與居家環境，量身制定個人化照護計畫。</p>
+      </div>
+    </div>
+    <div class="process-step fade-up">
+      <div class="step-line-wrap">
+        <div class="step-dot">3</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">媒合最適照護員</div>
+        <p class="step-desc">根據評估結果與家屬需求，為您媒合最適合的照護員，確認服務細節與時間安排。</p>
+      </div>
+    </div>
+    <div class="process-step fade-up">
+      <div class="step-line-wrap">
+        <div class="step-dot">4</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">開始服務與持續追蹤</div>
+        <p class="step-desc">服務正式開始後，我們持續追蹤照護品質，定期與家屬溝通，確保長輩獲得最佳照護。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-content">
+    <h2 class="cta-title fade-up">準備好了嗎？<br>讓我們一起守護您的家人</h2>
+    <p class="cta-desc fade-up">無論是照護諮詢、招募應徵，或是課程報名，歡迎透過 LINE 與我們聯繫，我們將竭誠為您服務。</p>
+    <div class="cta-btns fade-up">
+      <a class="btn-primary" href="https://line.me/ti/p/TktW6CdNuh" target="_blank" rel="noopener">
+        <i data-lucide="message-circle" style="width:18px;height:18px;"></i>
+        LINE 立即聯繫
+      </a>
+      <a class="btn-secondary" href="#recruit">
+        加入照護團隊
+        <i data-lucide="users" style="width:16px;height:16px;"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand"><span>重陽</span>照護社</div>
+    <div class="footer-copy">© 2026 重陽照護社｜長照醫療專業服務</div>
+    <div class="footer-links">
+      <a href="#services">服務項目</a>
+      <a href="#recruit">加入我們</a>
+      <a href="#training">培訓課程</a>
+      <a href="https://line.me/ti/p/TktW6CdNuh" target="_blank" rel="noopener">聯絡我們</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Init Lucide icons
+  if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
+  }
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+});
+</script>
+</body>
+</html>
